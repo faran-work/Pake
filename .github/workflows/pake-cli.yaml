@@ -49,6 +49,38 @@ on:
         required: false
         type: boolean
         default: false
+        
+      # new options
+      maximize:
+        description: "Start with a maximized window"
+        required: false
+        type: boolean
+        default: false
+      hide_on_close:
+        description: "Hide window instead of quitting when closed"
+        required: false
+        type: boolean
+        default: false
+      no_restore_last_url:
+        description: "Always open packaged URL, ignore last saved URL"
+        required: false
+        type: boolean
+        default: false
+      show_system_tray:
+        description: "Show system tray icon"
+        required: false
+        type: boolean
+        default: false
+      hide_window_decorations:
+        description: "Frameless window (Windows/Linux)"
+        required: false
+        type: boolean
+        default: false
+      title:
+        description: "Window title text (supports non-ASCII)"
+        required: false
+      # ----------
+      
       hide_title_bar:
         description: "Hide title bar (macOS only)"
         required: false
@@ -182,6 +214,14 @@ jobs:
           INPUT_MIN_HEIGHT: ${{ inputs.min_height }}
           INPUT_APP_VERSION: ${{ inputs.app_version }}
           INPUT_FULLSCREEN: ${{ inputs.fullscreen }}
+          # new options
+          INPUT_MAXIMIZE: ${{ inputs.maximize }}
+          INPUT_HIDE_ON_CLOSE: ${{ inputs.hide_on_close }}
+          INPUT_NO_RESTORE_LAST_URL: ${{ inputs.no_restore_last_url }}
+          INPUT_SHOW_SYSTEM_TRAY: ${{ inputs.show_system_tray }}
+          INPUT_HIDE_WINDOW_DECORATIONS: ${{ inputs.hide_window_decorations }}
+          INPUT_TITLE: ${{ inputs.title }}
+          # ------------
           INPUT_HIDE_TITLE_BAR: ${{ inputs.hide_title_bar }}
           INPUT_NEW_WINDOW: ${{ inputs.new_window }}
           INPUT_MULTI_ARCH: ${{ inputs.multi_arch }}
@@ -217,6 +257,32 @@ jobs:
           if ($env:INPUT_FULLSCREEN -eq "true") {
             $args += "--fullscreen"
           }
+
+          # new options
+          if ($env:INPUT_MAXIMIZE -eq "true") {
+            $args += "--maximize"
+          }
+
+          if ($env:INPUT_HIDE_ON_CLOSE -eq "true") {
+            $args += "--hide-on-close"
+          }
+
+          if ($env:INPUT_NO_RESTORE_LAST_URL -eq "true") {
+            $args += "--no-restore-last-url"
+          }
+
+          if ($env:INPUT_SHOW_SYSTEM_TRAY -eq "true") {
+            $args += "--show-system-tray"
+          }
+
+          if ($env:INPUT_HIDE_WINDOW_DECORATIONS -eq "true") {
+            $args += "--hide-window-decorations"
+          }
+
+          if (-not [string]::IsNullOrEmpty($env:INPUT_TITLE)) {
+            $args += "--title", $env:INPUT_TITLE
+          }
+          # -----------------
 
           if ($env:INPUT_HIDE_TITLE_BAR -eq "true") {
             $args += "--hide-title-bar"
